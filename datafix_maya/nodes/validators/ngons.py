@@ -37,10 +37,7 @@ def find_ngons(mesh_dag_paths: om.MItSelectionList ):
 
 def find_ngons_slow(mesh_name):
     # tested and works, but might be slow, no open maya.
-    """
-    Validates whether the given mesh has n-gons.
-    Raises an exception if n-gons are found.
-    """
+    """returns the names of all faces with more than 4 vertices, e.g. ["pCube1.f[0]"]"""
     if not cmds.objExists(mesh_name):
         raise Exception(f"{mesh_name} does not exist in the scene.")
 
@@ -63,8 +60,8 @@ def find_ngons_slow(mesh_name):
 
 
 class SelectNgons(Action):
-    """delete construction history"""
-    # todo a bool to say if running this action triggers revalidation
+    """select all faces with more than 4 vertices"""
+
     def action(self):
         ngon_faces = find_ngons_slow(self.parent.data)  # format of [f"{mesh_name}.f[{i}]",...]
         cmds.select(ngon_faces, replace=True)

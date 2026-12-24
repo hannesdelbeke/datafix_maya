@@ -9,4 +9,5 @@ class SelectNodeByName(Action):
     #     self.name = "Select Node"
 
     def action(self):
-        cmds.select(self.parent.data)
+        # noExpand: select a set (e.g. a shadingEngine) itself, instead of its members
+        cmds.select(self.parent.data, noExpand=True)

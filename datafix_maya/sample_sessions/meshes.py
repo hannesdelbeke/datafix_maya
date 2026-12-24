@@ -3,7 +3,14 @@ import maya.cmds as cmds
 """
 import datafix_maya.sample_sessions.meshes
 datafix_maya.sample_sessions.meshes.create_test_scene()
-datafix_maya.sample_sessions.meshes.setup_datafix_session()
+session = datafix_maya.sample_sessions.meshes.setup_datafix_session()
+
+session.run()
+print(session.report())
+
+# or use the UI
+import datafix.ui.validator
+datafix.ui.validator.show(session=session)
 """
 
 def create_test_scene():
@@ -58,17 +65,20 @@ def create_test_scene():
 
 
 def setup_datafix_session():
-    from datafix_maya.nodes.collectors import MeshCollector
+    from datafix_maya.nodes.collectors import MeshCollector, MeshTransformsCollector
     from datafix_maya.nodes.validators.ngons import NgonValidator
     from datafix_maya.nodes.validators.history import HistoryValidator
     from datafix_maya.nodes.validators.zero_transforms import ZeroTransformsValidator
+    from datafix_maya.types import Mesh
     from datafix.core import Session
 
     # Create a new session
     active_session = Session()
     active_session.append(MeshCollector)  # Collect all meshes with long names
+    active_session.append(MeshTransformsCollector)  # Collect the transforms of these meshes
     active_session.append(NgonValidator)  # Validate all meshes for n-gons
-    active_session.append(HistoryValidator)  # Validate all meshes for history
-    active_session.append(ZeroTransformsValidator)  # Validate all meshes for zero transforms
+    history_validator = active_session.append(HistoryValidator)  # Validate all meshes for history
+    history_validator.required_type = Mesh  # a transform has the same history as its shape, don't report it twice
+    active_session.append(ZeroTransformsValidator)  # Validate all transforms for zero transforms
 
     return active_session

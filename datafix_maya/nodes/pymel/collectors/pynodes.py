@@ -55,7 +55,7 @@ class SurfaceCollector(_PynodeCollector):
 
 class DeformerCollector(_PynodeCollector):
     def collect(self):
-        return pm.ls(type='deformer')
+        return pm.ls(type='geometryFilter')  # base type of all deformers
 
 
 class ConstraintCollector(_PynodeCollector):

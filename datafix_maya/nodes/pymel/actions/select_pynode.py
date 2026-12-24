@@ -6,4 +6,5 @@ class SelectNode(Action):
     # required_type = pymel.core.general.PyNode
 
     def action(self):
-        pm.select(self.parent.data)
+        # noExpand: select a set (e.g. a shadingEngine) itself, instead of its members
+        pm.select(self.parent.data, noExpand=True)
