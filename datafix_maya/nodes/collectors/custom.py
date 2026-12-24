@@ -1,6 +1,7 @@
 from datafix.core.collector import Collector
 from datafix_maya.nodes.actions.select_node import SelectNodeByName
-from datafix_maya.types import Material
+from datafix_maya.nodes.collectors.standard import _NodeCollector
+from datafix_maya.types import Material, Transform
 from maya import cmds
 
 
@@ -32,3 +33,18 @@ class AppliedMaterialsCollector(Collector):
                 materials = cmds.ls(cmds.listConnections(se), materials=True) or []
                 used_material_names.update(materials)
         return [Material(n) for n in used_material_names]
+
+
+class MeshTransformsCollector(_NodeCollector):
+    """
+    collect the transforms of all meshes.
+    TransformCollector also collects cameras, joints, constraints, ...
+    """
+
+    def collect(self):
+        meshes = cmds.ls(type='mesh', long=True, noIntermediate=True)
+        if not meshes:
+            return []
+        names = cmds.listRelatives(meshes, parent=True, fullPath=True)
+        return [Transform(n) for n in dict.fromkeys(names)]
+

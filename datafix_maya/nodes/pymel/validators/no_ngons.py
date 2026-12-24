@@ -1,5 +1,4 @@
-from datafix.core import Validator, NodeState, Action
-import logging
+from datafix.core import Validator
 
 import pymel.core as pm
 
@@ -35,10 +34,7 @@ import pymel.core as pm
 
 
 def get_ngon_ids(mesh_name):
-    """
-    Validates whether the given mesh has n-gons.
-    Raises an exception if n-gons are found.
-    """
+    """returns the names of all faces with more than 4 vertices, e.g. ["pCube1.f[0]"]"""
     if not pm.objExists(mesh_name):
         raise Exception(f"{mesh_name} does not exist in the scene.")
 
@@ -61,16 +57,10 @@ def get_ngon_ids(mesh_name):
 
 
 class NgonValidator(Validator):
-    required_type = str  # long mesh name
+    required_type = pm.nodetypes.Mesh
 
     def validate(self, data):
         ngon_ids = get_ngon_ids(mesh_name=data)
 
-        state = NodeState.SUCCESS
-        if list(ngon_ids):
-            state = NodeState.FAIL
-            message = f"{data} has n-gons: {len(ngon_ids)} found ({', '.join(ngon_ids[:5])}...)"
-
-        data = ngon_ids
-
-        return data, state, message
+        if ngon_ids:
+            raise Exception(f"{data} has n-gons: {len(ngon_ids)} found ({', '.join(ngon_ids[:5])}...)")

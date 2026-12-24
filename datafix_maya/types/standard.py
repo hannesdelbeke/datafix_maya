@@ -11,12 +11,14 @@ now we can check if the string 'pCube1' is a mesh-name, or just a string
 """
 
 
-"""run this in maya to get a list of all node types"""
-import maya.cmds as cmds
-node_types = cmds.ls(nt=True)
-for name in node_types:
-    capitalized_name = name[0].upper() + name[1:]  # capitalize the first letter
-    print(f"class {capitalized_name}(_MayaNode):maya_type='{name}'")
+# run this in maya to get a list of all node types
+#
+# import maya.cmds as cmds
+# node_types = cmds.ls(nt=True)
+# for name in node_types:
+#     capitalized_name = name[0].upper() + name[1:]  # capitalize the first letter
+#     print(f"class {capitalized_name}(_MayaNode):maya_type='{name}'")
+#
 # now copy the code from the console, and paste it in types.py
 
 
